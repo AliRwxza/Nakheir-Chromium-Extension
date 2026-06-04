@@ -1,0 +1,26 @@
+# Compiled binaries
+*.exe
+vault/vault
+installer
+
+# Generated native messaging manifests containing local paths
+vault/com.bale.vault.json
+
+# User generated cryptographic keys / secrets
+vault/keys/
+*.key
+*.pem
+
+# IDE settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.userossc
+*.sln
+*.vcxproj
+*.filters
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Bale Stealth Shield",
+  "version": "4.0",
+  "description": "Local E2EE wrapper for web messengers.",
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "tabs",
+    "activeTab",
+    "sidePanel"
+  ],
+  "side_panel": {
+    "default_path": "sidebar/sidePanel.html"
+  },
+  "host_permissions": ["https://web.bale.ai/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bale.ai/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_title": "Bale Stealth Shield",
+    "default_icon": "sidebar/icons/icon2.png"
+  }
+}

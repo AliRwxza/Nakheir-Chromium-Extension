@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nakheir Sidebar</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Nakheir</h1>
+
+    <div class="toggle-container">
+      <button class="toggle-btn active" data-target="messagePage">
+        Message
+      </button>
+      <button class="toggle-btn" data-target="keyPage">Key Manager</button>
+    </div>
+
+    <div id="messagePage" class="page active">
+      <p>
+        Type your message below. It will be encrypted locally and restored in
+        the recipient's browser.
+      </p>
+
+      <textarea
+        id="secureMessage"
+        placeholder="Type your secure message here..."
+      ></textarea>
+
+      <button id="sendBtn" class="btn-primary">
+        <img src="icons/send-icon.svg" alt="Send" class="btn-icon" />
+        Encrypt & Inject
+      </button>
+      <div class="hint">Shortcut: Shift + Enter to send</div>
+    </div>
+
+    <div id="keyPage" class="page">
+      <div class="key-row">
+        <span class="row-label">Your Public Key:</span>
+        <button id="copyPublicKeyBtn" class="copy-btn" title="Copy Public Key">
+          <img src="icons/copy-icon.svg" alt="Copy" class="copy-icon" />
+          My Public Key
+        </button>
+      </div>
+      <hr />
+      <div id="keyDisplay">
+        <p class="chat-id-label">Active Chat Key:</p>
+        <div class="key-display-container">
+          <span id="displayUid" class="badge" style="word-break: break-all"
+            >None</span
+          >
+          <button id="copyKeyBtn" class="copy-btn" title="Copy Key">
+            <img src="icons/copy-icon.svg" alt="Copy" class="copy-icon" />
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="genKeyBtn" class="btn-secondary">Generate New</button>
+      </div>
+
+      <hr />
+
+      <div class="exchange-section">
+        <h3>Key Encryption</h3>
+        <textarea
+          id="peer-public-key"
+          placeholder="Paste Public Key (PEM format) here..."
+        ></textarea>
+        <button id="encrypt-for-peer">Encrypt for a Peer</button>
+
+        <div id="output-area" style="display: none">
+          <p>Send this encrypted bundle to your friend:</p>
+          <textarea id="encrypted-bundle" readonly></textarea>
+          <button id="copy-bundle">Copy Bundle</button>
+        </div>
+
+        <h3 id="key-decryption">Key Decryption</h3>
+        <textarea
+          id="encrypted-bundle-input"
+          placeholder="Paste Encrypted Key here..."
+        ></textarea>
+        <button id="saveKeyBtn">Decrypt Key</button>
+      </div>
+      <p id="statusMsg"></p>
+    </div>
+
+    <script src="popup.js"></script>
+    <script src="keypage.js"></script>
+  </body>
+</html>
